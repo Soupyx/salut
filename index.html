@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour toi ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        background: radial-gradient(circle at top, #ffb7c5, #ff8aa6, #e85d75);
+        font-family: "Georgia", serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        overflow: hidden;
+        color: white;
+    }
+
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 30px;
+        animation: fadeIn 2s ease forwards;
+        opacity: 0;
+        text-shadow: 0 0 10px rgba(255,255,255,0.6);
+    }
+
+    /* QUESTION */
+    #questionBox {
+        text-align: center;
+        animation: fadeIn 2s ease forwards;
+    }
+
+    #questionBox h2 {
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.2s;
+    }
+
+    #yesBtn {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    #noBtn {
+        background: #444;
+        color: white;
+        position: relative;
+    }
+
+    /* GRID DES ROSES (cachée au début) */
+    .grid {
+        display: none;
+        grid-template-columns: repeat(3, 120px);
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    /* ROSE CSS réaliste */
+    .rose {
+        position: relative;
+        width: 90px;
+        height: 90px;
+        opacity: 0;
+        transform: scale(0.7) translateY(20px);
+    }
+
+    .rose.show {
+        animation: pop 1.2s ease forwards;
+    }
+
+    .rose .petal {
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        background: radial-gradient(circle at 30% 30%, #ff7a8a, #d62839);
+        border-radius: 50% 50% 40% 40%;
+        box-shadow: inset 0 0 10px rgba(255,255,255,0.4);
+        transform-origin: center bottom;
+    }
+
+    .rose .petal:nth-child(1) { transform: rotate(0deg) translateY(-10px); }
+    .rose .petal:nth-child(2) { transform: rotate(40deg) translateY(-10px); }
+    .rose .petal:nth-child(3) { transform: rotate(80deg) translateY(-10px); }
+    .rose .petal:nth-child(4) { transform: rotate(120deg) translateY(-10px); }
+    .rose .petal:nth-child(5) { transform: rotate(160deg) translateY(-10px); }
+    .rose .petal:nth-child(6) { transform: rotate(200deg) translateY(-10px); }
+    .rose .petal:nth-child(7) { transform: rotate(240deg) translateY(-10px); }
+    .rose .petal:nth-child(8) { transform: rotate(280deg) translateY(-10px); }
+    .rose .petal:nth-child(9) { transform: rotate(320deg) translateY(-10px); }
+
+    .rose .center {
+        position: absolute;
+        width: 55px;
+        height: 55px;
+        background: radial-gradient(circle at 30% 30%, #ffb3c1, #ff4d6d);
+        border-radius: 50%;
+        top: 18px;
+        left: 18px;
+        box-shadow: inset 0 0 12px rgba(255,255,255,0.5);
+    }
+
+    .stem {
+        position: absolute;
+        bottom: -70px;
+        left: 50%;
+        width: 6px;
+        height: 70px;
+        background: #2b8a3e;
+        transform: translateX(-50%);
+        border-radius: 3px;
+    }
+
+    .leaf {
+        position: absolute;
+        width: 28px;
+        height: 16px;
+        background: linear-gradient(135deg, #3fa34d, #2d7a39);
+        border-radius: 20px 0;
+        top: 20px;
+    }
+
+    .leaf.left {
+        left: -25px;
+        transform: rotate(-35deg);
+    }
+
+    .leaf.right {
+        right: -25px;
+        transform: rotate(35deg);
+    }
+
+    @keyframes pop {
+        0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+        100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Pour toi mon amour ❤️</h1>
+
+<!-- QUESTION -->
+<div id="questionBox">
+    <h2>Est‑ce que tu m’aimes ? ❤️</h2>
+    <button id="yesBtn" class="btn">Oui</button>
+    <button id="noBtn" class="btn">Non</button>
+</div>
+
+<!-- ROSES -->
+<div class="grid" id="roseGrid">
+
+    <!-- 9 roses réalistes -->
+    <!-- (répétées 9 fois) -->
+    <div class="rose">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+    </div>
+
+    <div class="rose">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+    </div>
+
+    <div class="rose">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+    </div>
+
+    <div class="rose">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+    </div>
+
+    <div class="rose">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+    </div>
+
+    <div class="rose">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+    </div>
+
+    <div class="rose">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+    </div>
+
+    <div class="rose">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+    </div>
+
+    <div class="rose">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+    </div>
+
+</div>
+
+<script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const questionBox = document.getElementById("questionBox");
+    const roseGrid = document.getElementById("roseGrid");
+    const roses = document.querySelectorAll(".rose");
+
+    // Bouton NON qui fuit
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * 200 - 100;
+        const y = Math.random() * 200 - 100;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // Bouton OUI → afficher les roses
+    yesBtn.addEventListener("click", () => {
+        questionBox.style.display = "none";
+        roseGrid.style.display = "grid";
+
+        roses.forEach((rose, i) => {
+            setTimeout(() => {
+                rose.classList.add("show");
+            }, i * 300);
+        });
+    });
+</script>
+
+</body>
+</html>
